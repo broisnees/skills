@@ -14,6 +14,8 @@ Real causes found in a 500-clip video editor, with the fix and the measured gain
 - **Per-delegate heavy children.** One `PMenu`/`Menu` per row, one ToolTip per row. Fix: one shared menu at panel level with a `property var picked`; tooltip inside `Loader { active: mouse.containsMouse }`.
 - **Track headers / mixer strips on a JS array** rebuilt tens of thousands of objects per clip drop; same count-keyed fix (1,364 -> 95 ms).
 - Prefer a C++ `QAbstractListModel` with real `beginInsertRows` and `dataChanged(roles)` for big lists.
+- **`dataChanged` with no roles.** `emit dataChanged(idx, idx)` tells the delegate every role changed: a ripple that shifted 500 clips made each re-read ~45 roles and re-run every binding (57% of the edit). Name the roles that changed (a moved clip: `{StartRole}` plus anything placed relative to start). Ripple 32.7 -> 18.6 ms, undo 33 -> 19 ms.
+- **Every delegate fully built at load.** A model reset created all 1,000 clip delegates with thumbnails, waveforms, labels and six mouse areas each (0.9 ms a clip). Put heavy delegate content in `Loader { anchors.fill: parent; active: delegate.visible; sourceComponent: Component { Item { ... } } }` driven by the culling bounds; keep sibling stacking by giving the Loader the children's `z`. Startup 2.4 -> 1.8 s, footprint -30%, QML objects halved. Trade-off: entering an unbuilt region costs a few ms.
 
 ## Hidden work
 
