@@ -11,8 +11,9 @@ My Claude skills. One directory per skill, each self-contained with its own
 | [write-as-bro](write-as-bro/) | Whether it reads human. Hard ban on em dashes and en dashes, plus the vocabulary (delve, leverage, seamless), the filler phrases, and the even paragraph rhythm that make prose sound machine generated. Ships a grep checker. |
 | [ui](ui/) | How the interface looks, moves and feels. One exact value per rule for motion, type, color, layout, surfaces, icons, accessibility and copy, plus a dense dark-first house style with OKLCH tokens and component recipes for projects that have no design system yet. |
 | [bro-ui](bro-ui/) | Whether the interface is finished. 37 rules built on perception math (Fitts, Hick, Weber, WCAG contrast, spring damping, Core Web Vitals), ending in a verify pass that has to come back clean before a screen counts as done. Ships a calculator for every number and a Playwright verify script. Runs only on `/bro-ui`. |
+| [perf-guard](perf-guard/) | Whether it stays fast. Budgets for frames, clicks, edits, idle and memory, 12 laws and the red flags behind lag, dropped frames, idle CPU and memory growth, a glossary of every performance term, and playbooks for Qt/QML, web and native. Loads on every feature implementation and reports numbers before and after. |
 
-They stack: `me` makes the work mine, `write-as-bro` makes it sound like I wrote it, `ui` makes the interface feel right, `bro-ui` proves it works.
+They stack: `me` makes the work mine, `write-as-bro` makes it sound like I wrote it, `ui` makes the interface feel right, `bro-ui` proves it works, `perf-guard` keeps it fast.
 
 ## Install one skill
 
