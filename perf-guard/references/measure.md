@@ -7,6 +7,12 @@ Numbers before and after every change, on realistic big data, against a baseline
 - Lists/timelines: 500-1,000 items; documents: 10 k rows; media: 4K with long GOP (`ffmpeg -f lavfi -i testsrc2=s=3840x2160:r=30:d=20 -c:v libx264 -preset ultrafast -g 300 k4.mp4`), plus 1080p.
 - Generate project files by script so every run starts identical.
 
+## 1b. Isolate and verify the environment
+
+- Point every scripted run at a throwaway profile (the app's own home/config override; on macOS `HOME` alone is not enough). Check afterwards that the user's real settings files did not change (`stat` their mtime).
+- Confirm the renderer before trusting frame numbers (GPU, not a software fallback).
+- Prefer offscreen runs for logic and counts; use the real window only for frame timing, and warn the user before windows appear on their screen.
+
 ## 2. Action cost (sync and to-frame)
 
 In the app's script/console:

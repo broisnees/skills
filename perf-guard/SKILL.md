@@ -36,7 +36,7 @@ Size the test data for the worst realistic user, not the demo: 500+ items in lis
 **While coding:** apply the laws (section 3). Prefer the cheap structure first time; refactoring a hot path later costs 10x.
 
 **After coding, before saying done:**
-1. Reproduce at scale with a script (realistic big document), not by eye.
+1. Reproduce at scale with a script (realistic big document), not by eye. Run it isolated from the user's real profile, and off their working screen where possible.
 2. Measure: sync cost of the action, time to next frame, idle redraws, CPU % at idle, memory footprint over 30 s. Recipes: `references/measure.md`.
 3. Compare to the budget. Report numbers before and after, never adjectives.
 4. Run the related tests on the change and on the baseline; flaky tests are rerun serially before being called a regression.
@@ -68,6 +68,10 @@ Size the test data for the worst realistic user, not the demo: 500+ items in lis
 - CPU above a few percent with no input; RAM that keeps climbing at idle.
 - Sync file, network, decode or lock wait on the main thread.
 - "It's fast on my small test file."
+- Measuring without checking which renderer is active (a GPU app silently on its software fallback makes every number wrong and every resize slow).
+- Test or benchmark runs that can write the user's real settings, caches or crash guards (on macOS `QStandardPaths` ignores `HOME`; use the app's own isolation variable).
+- Hidden canvases or drawings that still repaint on resize; vector shapes drawn outside their parent's clip.
+- A drag or hover that changes the layout the moment it starts (panels jump under the pointer).
 
 ## 5. Profiling loop (when something is slow)
 

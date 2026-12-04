@@ -25,6 +25,11 @@ Real causes found in a 500-clip video editor, with the fix and the measured gain
 
 ## Gotchas
 
+- **Canvas repaints on every size change, visible or not.** Hidden monitor rulers, grids and overlays (up to 1144x242, rulers drawing text on the CPU) redrew on every divider and window resize step. Keep a hidden Canvas at 1x1 (`width: visible ? parent.width : 1`) and repaint once in `onVisibleChanged`; guard `requestPaint()` calls with `visible`. Divider drag GUI CPU per step 8-12 ms -> 4-5 ms.
+- **Shape items can draw past a scrolled parent's clip** (seen with both CurveRenderer and GeometryRenderer, Qt 6.12, Metal): badge icons of list tiles scrolled out of a Flickable showed over the panels above. Icons are better as cached images: an image provider that paints the glyph path with QPainter at device pixel ratio, shown in an `Image` (clips correctly, one texture shared by every instance).
+- **Layout that reacts to a drag starting.** Revealing empty dock frames as soon as any tab drag began resized every panel under the pointer. Reveal a drop target only when the pointer approaches it, and keep it until the drag ends.
+- **ApplicationWindow safe-area walk.** Qt 6.9+ walks the whole item tree (`QQuickSafeArea::updateSafeAreasRecursively`) on every window resize; setting paddings to 0 does not stop it. Its cost scales with live item count, another reason to build delegates lazily.
+
 - **Loader with a size resizes its item.** `Loader { anchors.fill: parent; sourceComponent: Shape { width: 24; scale: s } }` forced the 24-unit shape into the 16 px box before scaling: every icon off-centre. Use `anchors.centerIn: parent` without size when the item has its own size.
 - **JavaScript automatic semicolon insertion.** A line starting with `(` continues the previous line: `select(item, 0)\n(cond ? a : b).popup()` calls `select(...)(...)`. Assign to a const first.
 - **Popup work is deferred.** `menu.popup(); menu.close()` in one JS turn costs nothing; measure open to next `frameSwapped`.
@@ -38,6 +43,9 @@ Real causes found in a 500-clip video editor, with the fix and the measured gain
 - **Background decoders with monitor features on**: a scrub cache (384 MB per decoder) filled by thumbnail threads that jump backwards. Fix: per-use options (`setScrubCache(false)`), single-threaded codecs on worker threads.
 
 ## Measuring in Qt
+
+- First check the renderer: log `QQuickWindow::graphicsApi()` / the app's "interface renderer" line. A crash guard that fell back to the software renderer (`QSGSoftwareRenderLoop` in samples, graphics API 1) makes the GUI thread rasterize everything.
+- Isolate scripted runs from the user's profile with the app's own variable (here `A1EDIT_HOME`); on macOS `QStandardPaths` ignores `HOME`, so killed test runs can poison real settings and crash guards.
 
 - Frame latency in a script: `win.frameSwapped.connect(...)`, set `t0 = Date.now()` before the action, record at the next swap.
 - Idle redraws: count `frameSwapped` for 5 s with no input. Expect 0 (hover over the window makes redraws; keep the pointer away).
