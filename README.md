@@ -16,6 +16,7 @@ My Claude skills. One directory per skill, each self-contained with its own
 | [eod](eod/) | My end-of-day update from what I actually did today, in my `-` line format. |
 | [syncup](syncup/) | Check my repo's local state and PRs, then sync it after I say yes. |
 | [dev](dev/) | Start everything this repo needs for local dev and report the URLs. |
+| [coherency](coherency/) | Keep long or constraint-heavy work locked to my goal, my constraints and earlier decisions, with no drift. |
 
 They stack: `me` makes the work mine, `write-as-bro` makes it sound like I wrote it, `ui` makes the interface feel right, `bro-ui` proves it works, `perf-guard` keeps it fast.
 
