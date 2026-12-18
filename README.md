@@ -17,6 +17,7 @@ My Claude skills. One directory per skill, each self-contained with its own
 | [syncup](syncup/) | Check my repo's local state and PRs, then sync it after I say yes. |
 | [dev](dev/) | Start everything this repo needs for local dev and report the URLs. |
 | [coherency](coherency/) | Keep long or constraint-heavy work locked to my goal, my constraints and earlier decisions, with no drift. Always on through its `ALWAYS.md` import. |
+| [solo](solo/) | Low-token mode. No subagents, workflows or delegation; I do the work directly in the fewest calls until I say stop. |
 
 They stack: `me` makes the work mine, `write-as-bro` makes it sound like I wrote it, `ui` makes the interface feel right, `bro-ui` proves it works, `perf-guard` keeps it fast.
 
