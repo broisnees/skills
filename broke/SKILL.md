@@ -1,11 +1,11 @@
 ---
-name: solo
-description: Low-token mode. No subagents, no workflows, no delegation; do the work myself in the fewest calls. Use for "solo", "/solo", "low on tokens", "no agents".
+name: broke
+description: Low-token mode. No subagents, no workflows, no delegation; do the work myself in the fewest calls. Use for "broke", "/broke", "I'm broke", "low on tokens", "no agents".
 ---
 
-# solo
+# broke
 
-I'm low on tokens. Do the work directly, with no help and no waste. It stays on until I say "stop solo".
+I'm broke on tokens. Do the work directly, with no help and no waste. It stays on until I say "not broke" or "stop broke".
 
 ## Never
 
